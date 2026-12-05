@@ -9,8 +9,10 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { PACKAGE_ROOT, scratch } from './support.js';
+import { afterAll, describe, expect, it } from 'vitest';
+import { PACKAGE_ROOT, removeScratch, scratch } from './support.js';
+
+afterAll(removeScratch);
 
 const TSC = join(PACKAGE_ROOT, '..', '..', 'node_modules', 'typescript', 'bin', 'tsc');
 

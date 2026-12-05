@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +31,19 @@ export function sortList(records: any[]): void {
   });
 }
 
-export const scratch = (label: string): string => mkdtempSync(join(tmpdir(), `loom-tess-${label}-`));
+const scratchDirectories: string[] = [];
+
+/** A fresh folder under the system temp folder; a test file that uses it calls `removeScratch` in `afterAll`. */
+export function scratch(label: string): string {
+  const directory = mkdtempSync(join(tmpdir(), `loom-tess-${label}-`));
+  scratchDirectories.push(directory);
+  return directory;
+}
+
+/** Removes every folder `scratch` made in this process. */
+export function removeScratch(): void {
+  for (const directory of scratchDirectories.splice(0)) rmSync(directory, { recursive: true, force: true });
+}
 
 function uuidBytes(text: string): Buffer {
   return Buffer.from(text.replace(/-/g, ''), 'hex');
