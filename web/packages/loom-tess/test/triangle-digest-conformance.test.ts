@@ -9,7 +9,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 import { PreviewUnavailable, previewTile } from '../src/browser/index.js';
 import { bakeDocumentFile, nodeSha256 } from '../src/node/index.js';
 import { bakeTile } from '../src/core/bake.js';
@@ -24,9 +24,12 @@ import {
   fixtureBytes,
   fixtureObject,
   recordsOf,
+  removeScratch,
   scratch,
   sortList,
 } from './support.js';
+
+afterAll(removeScratch);
 
 /**
  * Over `test/fixtures/tile-conformance.json`, tessellator 19, digest profile v3.
